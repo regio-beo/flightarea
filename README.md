@@ -17,6 +17,7 @@ $ make
 ## TODO
  - Add image support.
  - Import from overleaf.
+ - \, errors
 
 
 

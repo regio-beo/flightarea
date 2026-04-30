@@ -132,10 +132,14 @@ class ASTBuilder(Transformer):
     def preamble(self, items):
         return items
 
+# Globals for rendering
 global_title = "undefined"
+global_date = date.today().strftime("%B %d, %Y")
 
 def render(node, text_in_p=True, preamble=False):
     global global_title
+    global global_date
+
     if isinstance(node, Text):
         if preamble:
             return ""
@@ -157,13 +161,15 @@ def render(node, text_in_p=True, preamble=False):
             return "<li>" + "".join(render(a, text_in_p=False) for a in node.args) + "</li>\n"
 
         if name == r"\maketitle":
-            now = date.today().strftime("%B %d, %Y")
             return f"<h1>{global_title}</h1>\n" + \
-                f"<p class=\"subtitle\">Future Team - {now}</p>\n"
+                f"<p class=\"subtitle\">Future Team - {global_date}</p>\n"
     
         if name == r"\newcommand":
             if node.args[0].name == r"\runningtitle":
-                global_title = node.args[1].value            
+                global_title = node.args[1].value
+        if name == r"\renewcommand":
+            if node.args[0].name == r"\today":
+                global_date = node.args[1].value            
 
         #return f"skipcommand-{node}"
         return "".join(render(a, text_in_p, preamble) for a in node.args)

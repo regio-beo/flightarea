@@ -3,7 +3,7 @@
 TEX_DIR = latex
 HTML_DIR = docs
 
-TEX_FILES = grindelwald.tex lema.tex
+TEX_FILES = Lenk.tex Grindelwald.tex Lema.tex
 HTML_FILES = $(addprefix $(HTML_DIR)/, $(TEX_FILES:.tex=.html))
 
 PYTHON = python

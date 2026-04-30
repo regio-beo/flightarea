@@ -1,7 +1,7 @@
 # Makefile
 
 TEX_DIR = latex
-HTML_DIR = html
+HTML_DIR = docs
 
 TEX_FILES = grindelwald.tex lema.tex
 HTML_FILES = $(addprefix $(HTML_DIR)/, $(TEX_FILES:.tex=.html))
@@ -16,4 +16,4 @@ $(HTML_DIR)/%.html: $(TEX_DIR)/%.tex
 	$(PYTHON) $(SCRIPT) $< $@
 
 clean:
-	rm -f $(HTML_DIR)/*.html
+	find $(HTML_DIR) -maxdepth 1 -name "*.html" ! -name "index.html" -delete
